@@ -1,0 +1,660 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MilanMediaChannelsApps - Official Cross-Platform App Store</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        brandYellow: '#FFCC00',
+                        brandYellowDark: '#E6B800',
+                        brandGreen: '#059669',
+                        brandGreenDark: '#047857',
+                        darkBg: '#090D16',
+                        darkCard: '#131A29',
+                        darkBorder: '#1E293B',
+                    },
+                    fontFamily: {
+                        sans: ['Inter', '-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'Roboto', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'Fira Code', 'Monaco', 'monospace']
+                    }
+                }
+            }
+        }
+    </script>
+    <!-- FontAwesome & Google Fonts -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+        .media-shadow-hover { transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1); }
+        .media-shadow-hover:hover { box-shadow: 0 16px 35px -6px rgba(0, 0, 0, 0.25); transform: translateY(-3px); }
+        .dark .media-shadow-hover:hover { box-shadow: 0 16px 35px -6px rgba(0, 0, 0, 0.8); }
+        
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: #0f172a; }
+        ::-webkit-scrollbar-thumb { background: #059669; border-radius: 3px; }
+        ::-webkit-scrollbar-thumb:hover { background: #FFCC00; }
+    </style>
+</head>
+<body class="bg-gray-100 dark:bg-darkBg text-gray-900 dark:text-gray-100 transition-colors duration-200 min-h-screen flex flex-col antialiased relative">
+
+    <!-- Top Announcement Bar -->
+    <div class="bg-slate-950 text-slate-300 text-[11px] py-2 px-4 border-b border-slate-800 font-medium">
+        <div class="max-w-7xl mx-auto flex items-center justify-between">
+            <div class="flex items-center space-x-3 overflow-hidden">
+                <span class="bg-brandGreen text-white text-[9px] font-black px-2 py-0.5 rounded uppercase tracking-wider shrink-0 flex items-center gap-1">
+                    <span class="w-1.5 h-1.5 rounded-full bg-white animate-pulse"></span> OFFICIAL APP REPOSITORY
+                </span>
+                <p class="truncate text-slate-300">
+                    <span class="text-brandYellow font-semibold">MilanMediaChannelsApps:</span> Direct, ad-free downloads for Android (.apk), Linux (.appimage), Windows (.exe), plus iOS &amp; macOS Safari Web App guides.
+                </p>
+            </div>
+            <!-- Social Quick Links -->
+            <div class="hidden md:flex items-center space-x-4 shrink-0 text-xs font-semibold">
+                <a href="https://www.youtube.com/@CodingWithMilan-r1x" target="_blank" rel="noopener noreferrer" class="hover:text-red-400 transition flex items-center gap-1.5">
+                    <i class="fa-brands fa-youtube text-red-500"></i> Coding With Milan
+                </a>
+                <a href="https://www.youtube.com/@TodayTech-l9z" target="_blank" rel="noopener noreferrer" class="hover:text-red-400 transition flex items-center gap-1.5">
+                    <i class="fa-brands fa-youtube text-red-500"></i> TodayTech
+                </a>
+                <a href="https://x.com/milanmediachann" target="_blank" rel="noopener noreferrer" class="hover:text-sky-400 transition flex items-center gap-1.5">
+                    <i class="fa-brands fa-x-twitter"></i> @milanmediachann
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Navigation Header -->
+    <header class="bg-white dark:bg-darkCard border-b border-gray-200 dark:border-darkBorder sticky top-0 z-40 transition-colors shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                
+                <!-- Main Brand Logo -->
+                <a href="#" onclick="filterPlatform('all'); return false;" class="flex items-center space-x-3 group">
+                    <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-brandYellow via-amber-400 to-brandGreen flex items-center justify-center shadow-md p-0.5">
+                        <div class="w-full h-full bg-slate-950 rounded-[10px] flex items-center justify-center text-brandYellow font-black text-xl">
+                            M
+                        </div>
+                    </div>
+                    <div>
+                        <div class="flex items-center gap-1.5 flex-wrap">
+                            <span class="text-xl sm:text-2xl font-black tracking-tighter text-slate-900 dark:text-white uppercase">Milan<span class="text-brandGreen">Media</span>Channels</span>
+                            <span class="bg-slate-900 text-brandYellow text-[10px] font-extrabold px-2 py-0.5 rounded tracking-widest uppercase border border-brandYellow/30">APPS</span>
+                        </div>
+                        <p class="text-[10px] font-bold text-gray-500 dark:text-gray-400 tracking-wider uppercase">
+                            Official Cross-Platform App Store &amp; Releases
+                        </p>
+                    </div>
+                </a>
+
+                <!-- Desktop Platform Navigation -->
+                <nav class="hidden lg:flex items-center space-x-1 font-bold text-xs uppercase tracking-wider text-slate-700 dark:text-slate-300">
+                    <button onclick="filterPlatform('all')" class="nav-btn px-3 py-2 rounded-lg hover:bg-gray-100 dark:hover:bg-slate-800 transition text-brandGreen font-black">
+                        All Platforms (5)
+                    </button>
+                    <button onclick="filterPlatform('android')" class="nav-btn px-3 py-2 rounded-lg hover:bg-gray-100 dark:hover:bg-slate-800 transition flex items-center gap-1.5">
+                        <i class="fa-brands fa-android text-emerald-500"></i> Android
+                    </button>
+                    <button onclick="filterPlatform('ios')" class="nav-btn px-3 py-2 rounded-lg hover:bg-gray-100 dark:hover:bg-slate-800 transition flex items-center gap-1.5">
+                        <i class="fa-brands fa-apple text-amber-400"></i> iPhone (PWA)
+                    </button>
+                    <button onclick="filterPlatform('macos')" class="nav-btn px-3 py-2 rounded-lg hover:bg-gray-100 dark:hover:bg-slate-800 transition flex items-center gap-1.5">
+                        <i class="fa-brands fa-apple text-purple-400"></i> macOS (Web App)
+                    </button>
+                    <button onclick="filterPlatform('linux')" class="nav-btn px-3 py-2 rounded-lg hover:bg-gray-100 dark:hover:bg-slate-800 transition flex items-center gap-1.5">
+                        <i class="fa-brands fa-linux text-orange-400"></i> Linux
+                    </button>
+                    <button onclick="filterPlatform('windows')" class="nav-btn px-3 py-2 rounded-lg hover:bg-gray-100 dark:hover:bg-slate-800 transition flex items-center gap-1.5">
+                        <i class="fa-brands fa-windows text-sky-400"></i> Windows
+                    </button>
+                </nav>
+
+                <!-- Utility Actions -->
+                <div class="flex items-center space-x-3">
+                    <button id="themeToggle" onclick="toggleDarkMode()" class="p-2.5 rounded-xl bg-gray-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:text-brandYellow transition text-sm border border-gray-200 dark:border-slate-700" title="Toggle Dark/Light Theme">
+                        <i class="fa-solid fa-moon dark:hidden"></i>
+                        <i class="fa-solid fa-sun hidden dark:block text-brandYellow"></i>
+                    </button>
+
+                    <button onclick="toggleMobileMenu()" class="lg:hidden p-2 rounded-lg text-slate-700 dark:text-slate-200 hover:bg-gray-100 dark:hover:bg-slate-800">
+                        <i class="fa-solid fa-bars text-xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Navigation Menu Dropdown -->
+        <div id="mobileMenu" class="hidden lg:hidden bg-white dark:bg-darkCard border-b border-gray-200 dark:border-slate-800 px-4 pt-2 pb-4 space-y-2 text-xs uppercase font-bold">
+            <button onclick="filterPlatform('all'); toggleMobileMenu()" class="block w-full text-left px-3 py-2.5 rounded-lg hover:bg-gray-100 dark:hover:bg-slate-800 text-brandGreen">All Platforms (5)</button>
+            <button onclick="filterPlatform('android'); toggleMobileMenu()" class="block w-full text-left px-3 py-2.5 rounded-lg hover:bg-gray-100 dark:hover:bg-slate-800"><i class="fa-brands fa-android text-emerald-500 mr-2"></i> Android (.apk)</button>
+            <button onclick="filterPlatform('ios'); toggleMobileMenu()" class="block w-full text-left px-3 py-2.5 rounded-lg hover:bg-gray-100 dark:hover:bg-slate-800"><i class="fa-brands fa-apple text-amber-400 mr-2"></i> iPhone (PWA Guide)</button>
+            <button onclick="filterPlatform('macos'); toggleMobileMenu()" class="block w-full text-left px-3 py-2.5 rounded-lg hover:bg-gray-100 dark:hover:bg-slate-800"><i class="fa-brands fa-apple text-purple-400 mr-2"></i> macOS (Safari Web App)</button>
+            <button onclick="filterPlatform('linux'); toggleMobileMenu()" class="block w-full text-left px-3 py-2.5 rounded-lg hover:bg-gray-100 dark:hover:bg-slate-800"><i class="fa-brands fa-linux text-orange-400 mr-2"></i> Linux (.appimage)</button>
+            <button onclick="filterPlatform('windows'); toggleMobileMenu()" class="block w-full text-left px-3 py-2.5 rounded-lg hover:bg-gray-100 dark:hover:bg-slate-800"><i class="fa-brands fa-windows text-sky-400 mr-2"></i> Windows (.exe)</button>
+        </div>
+    </header>
+
+    <!-- Store Hero Banner -->
+    <div class="bg-gradient-to-r from-slate-900 via-slate-950 to-slate-900 border-b border-slate-800 py-10 text-white relative overflow-hidden">
+        <div class="absolute -right-24 -top-24 w-96 h-96 bg-brandGreen/15 rounded-full blur-3xl pointer-events-none"></div>
+        <div class="absolute -left-24 -bottom-24 w-96 h-96 bg-brandYellow/10 rounded-full blur-3xl pointer-events-none"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-8">
+            <div class="max-w-2xl">
+                <div class="inline-flex items-center gap-2 bg-slate-900 border border-slate-700 px-3 py-1 rounded-full text-[11px] font-bold text-brandYellow mb-4">
+                    <i class="fa-solid fa-shield-halved text-brandGreen"></i> Verified Releases by Milan Filipovic
+                </div>
+                <h1 class="text-3xl sm:text-5xl font-black tracking-tight text-white leading-tight">
+                    MilanMediaChannels<span class="text-brandYellow">Apps</span>
+                </h1>
+                <p class="text-sm sm:text-base text-slate-300 mt-3 leading-relaxed">
+                    Download the official MilanMediaChannels client for your favorite operating system. Fast daily coding breakdowns, tech digests, and offline reading—packaged natively for Android, macOS, Linux, Windows, and iOS.
+                </p>
+            </div>
+
+            <!-- Auto-Detected OS Quick Box -->
+            <div id="detectedOsCard" class="w-full lg:w-auto bg-slate-900/90 border border-slate-800 rounded-2xl p-5 shadow-2xl shrink-0 min-w-[280px]">
+                <div class="text-[10px] font-black uppercase tracking-widest text-slate-400 mb-1">Recommended For Your Device</div>
+                <div id="detectedOsTitle" class="text-lg font-black text-white flex items-center gap-2 mb-3">
+                    <i class="fa-solid fa-laptop-code text-brandYellow"></i> Detecting OS...
+                </div>
+                <a id="detectedOsBtn" href="#appsGrid" class="w-full bg-brandGreen hover:bg-emerald-500 text-white font-black text-xs px-5 py-3 rounded-xl transition flex items-center justify-center gap-2 shadow-lg">
+                    <i class="fa-solid fa-download"></i> View Compatible Build
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main App Store Catalog -->
+    <main class="flex-grow max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 w-full">
+
+        <!-- Filter Pills Bar -->
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between mb-8 pb-4 border-b border-gray-200 dark:border-slate-800 gap-4">
+            <div class="flex items-center space-x-2 overflow-x-auto pb-1 sm:pb-0">
+                <button onclick="filterPlatform('all')" data-filter="all" class="platform-pill px-4 py-2 rounded-full text-xs font-bold transition-all bg-slate-900 dark:bg-white text-white dark:text-slate-900 shrink-0">
+                    All Releases (5)
+                </button>
+                <button onclick="filterPlatform('android')" data-filter="android" class="platform-pill px-4 py-2 rounded-full text-xs font-bold bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-gray-200 dark:border-slate-700 hover:border-emerald-500 transition-all shrink-0 flex items-center gap-1.5">
+                    <i class="fa-brands fa-android text-emerald-500"></i> Android
+                </button>
+                <button onclick="filterPlatform('ios')" data-filter="ios" class="platform-pill px-4 py-2 rounded-full text-xs font-bold bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-gray-200 dark:border-slate-700 hover:border-brandYellow transition-all shrink-0 flex items-center gap-1.5">
+                    <i class="fa-brands fa-apple text-amber-400"></i> iPhone (iOS PWA)
+                </button>
+                <button onclick="filterPlatform('macos')" data-filter="macos" class="platform-pill px-4 py-2 rounded-full text-xs font-bold bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-gray-200 dark:border-slate-700 hover:border-purple-500 transition-all shrink-0 flex items-center gap-1.5">
+                    <i class="fa-brands fa-apple text-purple-400"></i> macOS (Web App)
+                </button>
+                <button onclick="filterPlatform('linux')" data-filter="linux" class="platform-pill px-4 py-2 rounded-full text-xs font-bold bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-gray-200 dark:border-slate-700 hover:border-orange-500 transition-all shrink-0 flex items-center gap-1.5">
+                    <i class="fa-brands fa-linux text-orange-400"></i> Linux
+                </button>
+                <button onclick="filterPlatform('windows')" data-filter="windows" class="platform-pill px-4 py-2 rounded-full text-xs font-bold bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-gray-200 dark:border-slate-700 hover:border-sky-500 transition-all shrink-0 flex items-center gap-1.5">
+                    <i class="fa-brands fa-windows text-sky-400"></i> Windows
+                </button>
+            </div>
+
+            <div class="text-xs font-bold text-gray-500 dark:text-slate-400">
+                Showing <span id="visibleCount" class="text-brandGreen font-extrabold">5</span> official packages
+            </div>
+        </div>
+
+        <!-- 5-Card App Store Grid -->
+        <div id="appsGrid" class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+
+            <!-- =================================================================
+                 1. ANDROID (.APK) CARD
+                 ================================================================= -->
+            <div data-platform="android" class="app-card bg-white dark:bg-darkCard rounded-3xl p-6 sm:p-8 border border-gray-200 dark:border-darkBorder shadow-md media-shadow-hover flex flex-col justify-between">
+                <div>
+                    <div class="flex items-start justify-between gap-4 mb-5">
+                        <div class="flex items-center space-x-4">
+                            <div class="w-14 h-14 rounded-2xl bg-emerald-500/15 border border-emerald-500/30 text-emerald-500 flex items-center justify-center text-3xl shrink-0">
+                                <i class="fa-brands fa-android"></i>
+                            </div>
+                            <div>
+                                <div class="flex items-center gap-2 flex-wrap">
+                                    <h2 class="text-xl font-black text-slate-900 dark:text-white tracking-tight">Android App</h2>
+                                    <span class="bg-emerald-500/15 text-emerald-500 text-[10px] font-black px-2.5 py-0.5 rounded uppercase tracking-wider">APK Package</span>
+                                </div>
+                                <p class="text-xs font-mono text-gray-500 dark:text-slate-400 mt-1">milanmediachannels.apk</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <p class="text-sm text-gray-600 dark:text-slate-300 leading-relaxed mb-5">
+                        Native Android wrapper for MilanMediaChannels. Enjoy fast article browsing, offline reading cache, dark mode, and instant access to both Coding with Milan and TodayTech stories.
+                    </p>
+
+                    <!-- Technical Specs Box -->
+                    <div class="bg-gray-50 dark:bg-slate-950/70 rounded-2xl p-4 border border-gray-200 dark:border-slate-800 mb-6 grid grid-cols-2 gap-3 text-xs">
+                        <div>
+                            <span class="text-gray-400 block text-[10px] uppercase font-bold">Requirement</span>
+                            <span class="font-bold text-slate-800 dark:text-slate-200">Android 8.0+</span>
+                        </div>
+                        <div>
+                            <span class="text-gray-400 block text-[10px] uppercase font-bold">Architecture</span>
+                            <span class="font-bold text-slate-800 dark:text-slate-200">Universal (ARM64 / x86)</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Download Action -->
+                <div class="pt-4 border-t border-gray-100 dark:border-slate-800">
+                    <a id="btn-download-apk" href="#" target="_blank" rel="noopener noreferrer"
+                       class="w-full bg-emerald-600 hover:bg-emerald-500 text-white font-black py-3.5 px-5 rounded-xl text-xs sm:text-sm transition flex items-center justify-center gap-2.5 shadow-lg hover:shadow-emerald-900/40">
+                        <i class="fa-solid fa-download text-base"></i> Download milanmediachannels.apk
+                    </a>
+                </div>
+            </div>
+
+            <!-- =================================================================
+                 2. IPHONE / IOS (PWA TUTORIAL) CARD
+                 ================================================================= -->
+            <div data-platform="ios" class="app-card bg-white dark:bg-darkCard rounded-3xl p-6 sm:p-8 border border-gray-200 dark:border-darkBorder shadow-md media-shadow-hover flex flex-col justify-between">
+                <div>
+                    <div class="flex items-start justify-between gap-4 mb-5">
+                        <div class="flex items-center space-x-4">
+                            <div class="w-14 h-14 rounded-2xl bg-amber-500/15 border border-amber-500/30 text-brandYellowDark dark:text-brandYellow flex items-center justify-center text-3xl shrink-0">
+                                <i class="fa-brands fa-apple"></i>
+                            </div>
+                            <div>
+                                <div class="flex items-center gap-2 flex-wrap">
+                                    <h2 class="text-xl font-black text-slate-900 dark:text-white tracking-tight">iPhone &amp; iPad App</h2>
+                                    <span class="bg-brandYellow/20 text-brandYellowDark dark:text-brandYellow text-[10px] font-black px-2.5 py-0.5 rounded uppercase tracking-wider">iOS PWA Guide</span>
+                                </div>
+                                <p class="text-xs font-mono text-gray-500 dark:text-slate-400 mt-1">Progressive Web App (No App Store Needed)</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <p class="text-sm text-gray-600 dark:text-slate-300 leading-relaxed mb-4">
+                        Install MilanMediaChannels directly onto your iPhone Home Screen as a full-screen Progressive Web App (PWA) in 3 quick steps:
+                    </p>
+
+                    <!-- Step-by-Step iOS PWA Tutorial -->
+                    <ol class="space-y-2.5 text-xs text-slate-700 dark:text-slate-300 bg-gray-50 dark:bg-slate-950/70 p-4 rounded-2xl border border-gray-200 dark:border-slate-800 font-medium mb-6">
+                        <li class="flex items-start gap-3">
+                            <span class="bg-brandYellow text-slate-950 font-black text-[10px] w-5 h-5 rounded-full flex items-center justify-center shrink-0 mt-0.5">1</span>
+                            <span>Open the official <strong>MilanMediaChannels</strong> website inside <strong>Apple Safari</strong> on your iPhone or iPad.</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <span class="bg-brandYellow text-slate-950 font-black text-[10px] w-5 h-5 rounded-full flex items-center justify-center shrink-0 mt-0.5">2</span>
+                            <span>Tap the <strong>Share</strong> icon <i class="fa-solid fa-arrow-up-from-bracket text-brandYellowDark dark:text-brandYellow mx-0.5"></i> on the bottom Safari toolbar.</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <span class="bg-brandYellow text-slate-950 font-black text-[10px] w-5 h-5 rounded-full flex items-center justify-center shrink-0 mt-0.5">3</span>
+                            <span>Scroll down and tap <strong>"Add to Home Screen"</strong> <i class="fa-regular fa-square-plus text-brandYellowDark dark:text-brandYellow mx-0.5"></i>, then tap <strong>Add</strong> in the top-right corner.</span>
+                        </li>
+                    </ol>
+                </div>
+
+                <!-- Open Web App Button -->
+                <div class="pt-4 border-t border-gray-100 dark:border-slate-800">
+                    <a id="btn-open-pwa" href="#" target="_blank" rel="noopener noreferrer"
+                       class="w-full bg-brandYellow hover:bg-brandYellowDark text-slate-950 font-black py-3.5 px-5 rounded-xl text-xs sm:text-sm transition flex items-center justify-center gap-2.5 shadow-lg">
+                        <i class="fa-brands fa-safari text-base"></i> Open Web App in Safari to Install
+                    </a>
+                </div>
+            </div>
+
+            <!-- =================================================================
+                 3. LINUX (.APPIMAGE) CARD
+                 ================================================================= -->
+            <div data-platform="linux" class="app-card bg-white dark:bg-darkCard rounded-3xl p-6 sm:p-8 border border-gray-200 dark:border-darkBorder shadow-md media-shadow-hover flex flex-col justify-between">
+                <div>
+                    <div class="flex items-start justify-between gap-4 mb-5">
+                        <div class="flex items-center space-x-4">
+                            <div class="w-14 h-14 rounded-2xl bg-orange-500/15 border border-orange-500/30 text-orange-400 flex items-center justify-center text-3xl shrink-0">
+                                <i class="fa-brands fa-linux"></i>
+                            </div>
+                            <div>
+                                <div class="flex items-center gap-2 flex-wrap">
+                                    <h2 class="text-xl font-black text-slate-900 dark:text-white tracking-tight">Linux Desktop App</h2>
+                                    <span class="bg-orange-500/15 text-orange-400 text-[10px] font-black px-2.5 py-0.5 rounded uppercase tracking-wider">AppImage</span>
+                                </div>
+                                <p class="text-xs font-mono text-gray-500 dark:text-slate-400 mt-1">MilanMediaChannels--x86_64.AppImage</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <p class="text-sm text-gray-600 dark:text-slate-300 leading-relaxed mb-4">
+                        Portable, dependency-free Linux desktop binary. Works out of the box on Ubuntu, Fedora, Arch, Debian, Linux Mint, and SteamOS without root installation.
+                    </p>
+
+                    <!-- Quick Terminal Hint -->
+                    <div class="bg-slate-950 text-emerald-400 font-mono text-xs p-3.5 rounded-2xl border border-slate-800 mb-6 flex items-center justify-between gap-2">
+                        <code class="truncate">chmod +x MilanMediaChannels--x86_64.AppImage && ./MilanMediaChannels--x86_64.AppImage</code>
+                        <button onclick="copyCommand('chmod +x MilanMediaChannels--x86_64.AppImage && ./MilanMediaChannels--x86_64.AppImage')" class="text-slate-400 hover:text-brandYellow shrink-0 px-2 py-1 rounded bg-slate-900 border border-slate-800 text-[10px] font-sans font-bold">
+                            Copy
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Download Action -->
+                <div class="pt-4 border-t border-gray-100 dark:border-slate-800">
+                    <a id="btn-download-appimage" href="#" target="_blank" rel="noopener noreferrer"
+                       class="w-full bg-orange-600 hover:bg-orange-500 text-white font-black py-3.5 px-5 rounded-xl text-xs sm:text-sm transition flex items-center justify-center gap-2.5 shadow-lg hover:shadow-orange-900/40">
+                        <i class="fa-solid fa-download text-base"></i> Download MilanMediaChannels--x86_64.AppImage
+                    </a>
+                </div>
+            </div>
+
+            <!-- =================================================================
+                 4. WINDOWS (.EXE) CARD
+                 ================================================================= -->
+            <div data-platform="windows" class="app-card bg-white dark:bg-darkCard rounded-3xl p-6 sm:p-8 border border-gray-200 dark:border-darkBorder shadow-md media-shadow-hover flex flex-col justify-between">
+                <div>
+                    <div class="flex items-start justify-between gap-4 mb-5">
+                        <div class="flex items-center space-x-4">
+                            <div class="w-14 h-14 rounded-2xl bg-sky-500/15 border border-sky-500/30 text-sky-400 flex items-center justify-center text-3xl shrink-0">
+                                <i class="fa-brands fa-windows"></i>
+                            </div>
+                            <div>
+                                <div class="flex items-center gap-2 flex-wrap">
+                                    <h2 class="text-xl font-black text-slate-900 dark:text-white tracking-tight">Windows Desktop App</h2>
+                                    <span class="bg-sky-500/15 text-sky-400 text-[10px] font-black px-2.5 py-0.5 rounded uppercase tracking-wider">Installer (.exe)</span>
+                                </div>
+                                <p class="text-xs font-mono text-gray-500 dark:text-slate-400 mt-1">milanmediachannelspcsetup.exe</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <p class="text-sm text-gray-600 dark:text-slate-300 leading-relaxed mb-5">
+                        Dedicated Windows desktop client for MilanMediaChannels. Read daily developer articles, copy code snippets, and keep up with hardware headlines right from your desktop.
+                    </p>
+
+                    <!-- Technical Specs Box -->
+                    <div class="bg-gray-50 dark:bg-slate-950/70 rounded-2xl p-4 border border-gray-200 dark:border-slate-800 mb-6 grid grid-cols-2 gap-3 text-xs">
+                        <div>
+                            <span class="text-gray-400 block text-[10px] uppercase font-bold">Requirement</span>
+                            <span class="font-bold text-slate-800 dark:text-slate-200">Windows 10 / 11</span>
+                        </div>
+                        <div>
+                            <span class="text-gray-400 block text-[10px] uppercase font-bold">Architecture</span>
+                            <span class="font-bold text-slate-800 dark:text-slate-200">64-bit (x64)</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Download Action -->
+                <div class="pt-4 border-t border-gray-100 dark:border-slate-800">
+                    <a id="btn-download-exe" href="#" target="_blank" rel="noopener noreferrer"
+                       class="w-full bg-sky-600 hover:bg-sky-500 text-white font-black py-3.5 px-5 rounded-xl text-xs sm:text-sm transition flex items-center justify-center gap-2.5 shadow-lg hover:shadow-sky-900/40">
+                        <i class="fa-solid fa-download text-base"></i> Download milanmediachannelspcsetup.exe
+                    </a>
+                </div>
+            </div>
+
+            <!-- =================================================================
+                 4. WINDOWS (.EXE) CARD
+                 ================================================================= -->
+            <div data-platform="windows" class="app-card bg-white dark:bg-darkCard rounded-3xl p-6 sm:p-8 border border-gray-200 dark:border-darkBorder shadow-md media-shadow-hover flex flex-col justify-between">
+                <div>
+                    <div class="flex items-start justify-between gap-4 mb-5">
+                        <div class="flex items-center space-x-4">
+                            <div class="w-14 h-14 rounded-2xl bg-sky-500/15 border border-sky-500/30 text-sky-400 flex items-center justify-center text-3xl shrink-0">
+                                <i class="fa-brands fa-windows"></i>
+                            </div>
+                            <div>
+                                <div class="flex items-center gap-2 flex-wrap">
+                                    <h2 class="text-xl font-black text-slate-900 dark:text-white tracking-tight">Windows Desktop App</h2>
+                                    <span class="bg-sky-500/15 text-sky-400 text-[10px] font-black px-2.5 py-0.5 rounded uppercase tracking-wider">Executable (.exe)</span>
+                                </div>
+                                <p class="text-xs font-mono text-gray-500 dark:text-slate-400 mt-1">milanmediachannels.exe</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <p class="text-sm text-gray-600 dark:text-slate-300 leading-relaxed mb-5">
+                        Dedicated Windows desktop client for MilanMediaChannels. Read daily developer articles, copy code snippets, and keep up with hardware headlines right from your desktop.
+                    </p>
+
+                    <!-- Technical Specs Box -->
+                    <div class="bg-gray-50 dark:bg-slate-950/70 rounded-2xl p-4 border border-gray-200 dark:border-slate-800 mb-6 grid grid-cols-2 gap-3 text-xs">
+                        <div>
+                            <span class="text-gray-400 block text-[10px] uppercase font-bold">Requirement</span>
+                            <span class="font-bold text-slate-800 dark:text-slate-200">Windows 10 / 11</span>
+                        </div>
+                        <div>
+                            <span class="text-gray-400 block text-[10px] uppercase font-bold">Architecture</span>
+                            <span class="font-bold text-slate-800 dark:text-slate-200">64-bit (x64)</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Download Action -->
+                <div class="pt-4 border-t border-gray-100 dark:border-slate-800">
+                    <a id="btn-download-exe" href="#" target="_blank" rel="noopener noreferrer"
+                       class="w-full bg-sky-600 hover:bg-sky-500 text-white font-black py-3.5 px-5 rounded-xl text-xs sm:text-sm transition flex items-center justify-center gap-2.5 shadow-lg hover:shadow-sky-900/40">
+                        <i class="fa-solid fa-download text-base"></i> Download milanmediachannels.exe
+                    </a>
+                </div>
+            </div>
+
+            <!-- =================================================================
+                 5. MACOS (SAFARI WEB APP GUIDE) CARD
+                 ================================================================= -->
+            <div data-platform="macos" class="app-card bg-white dark:bg-darkCard rounded-3xl p-6 sm:p-8 border border-gray-200 dark:border-darkBorder shadow-md media-shadow-hover flex flex-col justify-between lg:col-span-2">
+                <div>
+                    <div class="flex items-start justify-between gap-4 mb-5">
+                        <div class="flex items-center space-x-4">
+                            <div class="w-14 h-14 rounded-2xl bg-purple-500/15 border border-purple-500/30 text-purple-400 flex items-center justify-center text-3xl shrink-0">
+                                <i class="fa-brands fa-apple"></i>
+                            </div>
+                            <div>
+                                <div class="flex items-center gap-2 flex-wrap">
+                                    <h2 class="text-xl font-black text-slate-900 dark:text-white tracking-tight">macOS Desktop App</h2>
+                                    <span class="bg-purple-500/15 text-purple-400 text-[10px] font-black px-2.5 py-0.5 rounded uppercase tracking-wider">macOS Web App Guide</span>
+                                </div>
+                                <p class="text-xs font-mono text-gray-500 dark:text-slate-400 mt-1">Safari Web App (Add to Dock — No App Store Needed)</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <p class="text-sm text-gray-600 dark:text-slate-300 leading-relaxed mb-4">
+                        Install MilanMediaChannels directly onto your Mac Dock as a standalone Web App in 3 quick steps (macOS Sonoma or newer):
+                    </p>
+
+                    <!-- Step-by-Step macOS Safari Web App Tutorial -->
+                    <ol class="space-y-2.5 text-xs text-slate-700 dark:text-slate-300 bg-gray-50 dark:bg-slate-950/70 p-4 rounded-2xl border border-gray-200 dark:border-slate-800 font-medium mb-6">
+                        <li class="flex items-start gap-3">
+                            <span class="bg-purple-500 text-white font-black text-[10px] w-5 h-5 rounded-full flex items-center justify-center shrink-0 mt-0.5">1</span>
+                            <span>Open the official <strong>MilanMediaChannels</strong> website inside <strong>Apple Safari</strong> on your Mac.</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <span class="bg-purple-500 text-white font-black text-[10px] w-5 h-5 rounded-full flex items-center justify-center shrink-0 mt-0.5">2</span>
+                            <span>Click <strong>File</strong> in the top menu bar (or the <strong>Share</strong> icon <i class="fa-solid fa-arrow-up-from-bracket text-purple-400 mx-0.5"></i> in the Safari toolbar).</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <span class="bg-purple-500 text-white font-black text-[10px] w-5 h-5 rounded-full flex items-center justify-center shrink-0 mt-0.5">3</span>
+                            <span>Select <strong>"Add to Dock..."</strong> <i class="fa-regular fa-square-plus text-purple-400 mx-0.5"></i>, then click <strong>Add</strong> to launch it like a native Mac app.</span>
+                        </li>
+                    </ol>
+                </div>
+
+                <!-- Open in Safari Action -->
+                <div class="pt-4 border-t border-gray-100 dark:border-slate-800">
+                    <a id="btn-open-mac-pwa" href="#" target="_blank" rel="noopener noreferrer"
+                       class="w-full bg-purple-600 hover:bg-purple-500 text-white font-black py-3.5 px-5 rounded-xl text-xs sm:text-sm transition flex items-center justify-center gap-2.5 shadow-lg hover:shadow-purple-900/40">
+                        <i class="fa-brands fa-safari text-base"></i> Open in Safari to Add to Dock
+                    </a>
+                </div>
+            </div>
+
+        </div>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-white dark:bg-darkCard border-t border-gray-200 dark:border-darkBorder py-8 mt-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-gray-500 dark:text-slate-400">
+            <div class="flex items-center gap-2 font-bold text-slate-800 dark:text-slate-200">
+                <span class="w-2.5 h-2.5 rounded-full bg-brandGreen"></span>
+                <span>MilanMediaChannelsApps &bull; Official Distribution Hub</span>
+            </div>
+            <div class="flex flex-wrap items-center gap-4">
+                <a href="https://www.youtube.com/@CodingWithMilan-r1x" target="_blank" rel="noopener noreferrer" class="hover:text-red-500 transition flex items-center gap-1.5 font-semibold">
+                    <i class="fa-brands fa-youtube text-red-500"></i> Coding With Milan
+                </a>
+                <a href="https://www.youtube.com/@TodayTech-l9z" target="_blank" rel="noopener noreferrer" class="hover:text-red-500 transition flex items-center gap-1.5 font-semibold">
+                    <i class="fa-brands fa-youtube text-red-500"></i> TodayTech
+                </a>
+                <span>Maintained by <strong class="text-slate-900 dark:text-white">Milan Filipovic</strong></span>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Notification Toast (Used instead of alert()) -->
+    <div id="toast" class="fixed bottom-5 right-5 bg-slate-900 text-white px-4 py-3 rounded-xl shadow-2xl border border-slate-700 text-xs font-semibold hidden z-50 flex items-center gap-2">
+        <i id="toastIcon" class="fa-solid fa-circle-check text-brandGreen"></i>
+        <span id="toastMessage">Action completed</span>
+    </div>
+
+    <script>
+        // =========================================================================
+        // MANUAL DOWNLOAD URL CONFIGURATION
+        // Paste your direct download URLs inside the quotes below!
+        // =========================================================================
+        const APP_DOWNLOAD_LINKS = {
+            // 1. Android APK Download URL
+            androidApkUrl: "https://github.com/milanmediachannels/Milanmediachannelsapps/blob/64e6a1e8be2c9a89fefdb3bf6911310460991113/MilanMediaChannelsapp.apk",
+
+            // 2. Linux AppImage Download URL
+            linuxAppImageUrl: "https://github.com/milanmediachannels/Milanmediachannelsapps/blob/main/MilanMediaChannels--x86_64.AppImage",
+
+            // 3. Windows EXE Download URL
+            windowsExeUrl: "https://github.com/milanmediachannels/Milanmediachannelsapps/blob/main/milanmediachannelspcsetup.exe",
+
+            // 4. iOS PWA Website URL (Users open this in Safari to Add to Home Screen)
+            iosPwaSiteUrl: "https://milanmediachannels.github.io/",
+
+            // 5. macOS Safari Web App URL (Users open this in Safari -> File -> Add to Dock)
+            macPwaSiteUrl: "https://milanmediachannels.github.io/"
+        };
+        // =========================================================================
+
+        function applyManualDownloadLinks() {
+            const mappings = [
+                { id: "btn-download-apk", url: APP_DOWNLOAD_LINKS.androidApkUrl, name: "milanmediachannels.apk" },
+                { id: "btn-download-appimage", url: APP_DOWNLOAD_LINKS.linuxAppImageUrl, name: "MilanMediaChannels--x86_64.AppImage" },
+                { id: "btn-download-exe", url: APP_DOWNLOAD_LINKS.windowsExeUrl, name: "milanmediachannelspcsetup.exe" },
+                { id: "btn-open-pwa", url: APP_DOWNLOAD_LINKS.iosPwaSiteUrl, name: "MilanMediaChannels iOS Web App" },
+                { id: "btn-open-mac-pwa", url: APP_DOWNLOAD_LINKS.macPwaSiteUrl, name: "MilanMediaChannels macOS Web App" }
+            ];
+
+            mappings.forEach(item => {
+                const btn = document.getElementById(item.id);
+                if (!btn) return;
+
+                const cleanUrl = (item.url || "").trim();
+                if (cleanUrl && cleanUrl !== "#") {
+                    btn.href = cleanUrl;
+                } else {
+                    btn.href = "#";
+                    btn.removeAttribute("target");
+                    btn.addEventListener("click", (e) => {
+                        e.preventDefault();
+                        showToast(`Download URL for ${item.name} is not set yet in APP_DOWNLOAD_LINKS.`, true);
+                    });
+                }
+            });
+        }
+
+        function detectUserOS() {
+            const ua = navigator.userAgent || navigator.vendor || window.opera;
+            const titleEl = document.getElementById("detectedOsTitle");
+            const btnEl = document.getElementById("detectedOsBtn");
+
+            if (/android/i.test(ua)) {
+                titleEl.innerHTML = `<i class="fa-brands fa-android text-emerald-400"></i> Android Detected`;
+                btnEl.innerHTML = `<i class="fa-solid fa-download"></i> Get milanmediachannels.apk`;
+                btnEl.onclick = () => filterPlatform('android');
+            } else if (/iPad|iPhone|iPod/.test(ua) && !window.MSStream) {
+                titleEl.innerHTML = `<i class="fa-brands fa-apple text-brandYellow"></i> iPhone / iPad Detected`;
+                btnEl.innerHTML = `<i class="fa-solid fa-book-open"></i> View iOS PWA Setup`;
+                btnEl.onclick = () => filterPlatform('ios');
+            } else if (/Macintosh|Mac OS X/i.test(ua)) {
+                titleEl.innerHTML = `<i class="fa-brands fa-apple text-purple-400"></i> macOS Detected`;
+                btnEl.innerHTML = `<i class="fa-solid fa-book-open"></i> View macOS Web App Setup`;
+                btnEl.onclick = () => filterPlatform('macos');
+            } else if (/Linux/i.test(ua)) {
+                titleEl.innerHTML = `<i class="fa-brands fa-linux text-orange-400"></i> Linux Detected`;
+                btnEl.innerHTML = `<i class="fa-solid fa-download"></i> Get milanmediachannels.appimage`;
+                btnEl.onclick = () => filterPlatform('linux');
+            } else if (/Win/i.test(ua)) {
+                titleEl.innerHTML = `<i class="fa-brands fa-windows text-sky-400"></i> Windows Detected`;
+                btnEl.innerHTML = `<i class="fa-solid fa-download"></i> Get milanmediachannels.exe`;
+                btnEl.onclick = () => filterPlatform('windows');
+            } else {
+                titleEl.innerHTML = `<i class="fa-solid fa-globe text-brandYellow"></i> Multi-Platform Ready`;
+                btnEl.innerHTML = `<i class="fa-solid fa-layer-group"></i> Browse All 5 Releases`;
+                btnEl.onclick = () => filterPlatform('all');
+            }
+        }
+
+        function filterPlatform(platform) {
+            const cards = document.querySelectorAll(".app-card");
+            let visible = 0;
+
+            cards.forEach(card => {
+                if (platform === "all" || card.dataset.platform === platform) {
+                    card.classList.remove("hidden");
+                    visible++;
+                } else {
+                    card.classList.add("hidden");
+                }
+            });
+
+            document.getElementById("visibleCount").textContent = visible;
+
+            document.querySelectorAll(".platform-pill").forEach(btn => {
+                if (btn.dataset.filter === platform) {
+                    btn.className = "platform-pill px-4 py-2 rounded-full text-xs font-bold transition-all bg-slate-900 dark:bg-white text-white dark:text-slate-900 shrink-0 flex items-center gap-1.5";
+                } else {
+                    btn.className = "platform-pill px-4 py-2 rounded-full text-xs font-bold bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-gray-200 dark:border-slate-700 hover:border-brandGreen transition-all shrink-0 flex items-center gap-1.5";
+                }
+            });
+        }
+
+        function copyCommand(text) {
+            const tempInput = document.createElement("textarea");
+            tempInput.value = text;
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            document.execCommand("copy");
+            document.body.removeChild(tempInput);
+            showToast("Terminal command copied to clipboard!");
+        }
+
+        function toggleDarkMode() {
+            document.documentElement.classList.toggle("dark");
+        }
+
+        function toggleMobileMenu() {
+            document.getElementById("mobileMenu").classList.toggle("hidden");
+        }
+
+        function showToast(msg, isWarning = false) {
+            const toast = document.getElementById("toast");
+            const icon = document.getElementById("toastIcon");
+            document.getElementById("toastMessage").textContent = msg;
+            
+            icon.className = isWarning 
+                ? "fa-solid fa-triangle-exclamation text-brandYellow" 
+                : "fa-solid fa-circle-check text-brandGreen";
+
+            toast.classList.remove("hidden");
+            setTimeout(() => toast.classList.add("hidden"), 3200);
+        }
+
+        // Initialize Page
+        applyManualDownloadLinks();
+        detectUserOS();
+    </script>
+</body>
+</html>
